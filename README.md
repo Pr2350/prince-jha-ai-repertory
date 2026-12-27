@@ -1,71 +1,77 @@
-# PRINCE JHA AI REPERTORY — Phase 1
+# PRINCE JHA AI REPERTORY
 
-A responsive Next.js practitioner workspace with Supabase email/password authentication and patient record creation/listing. The repertory, AI analysis, file uploads and prescribing support are roadmap modules, not active features in this Phase 1 starter.
+A responsive practitioner workspace for homeopathic case records. The current starter includes practitioner sign-up/sign-in and private patient records. Repertory matching, case analysis, Materia Medica comparison, follow-up tracking and PDF reports are planned development stages—not active clinical features yet.
 
-## Requirements
-- Node.js 20.9+ (recommended current LTS)
+## Important: use a dedicated Supabase project
+
+Create a **new Supabase project specifically for PRINCE JHA AI REPERTORY**. Do not connect an unrelated AIAPGET study-preparation project. Suggested project name: `prince-jha-ai-repertory`.
+
+## 1. Requirements
+
+- Node.js 20.9+
 - npm
-- Existing Supabase project
-
-## 1. Create the app
-```bash
-npx create-next-app@latest prince-jha-ai-repertory --ts --tailwind --eslint --app --no-src-dir --import-alias "@/*"
-```
-If using the supplied source archive, unzip it and open a terminal in the `prince-jha-ai-repertory` folder instead.
+- A Supabase project dedicated to this app
 
 ## 2. Install dependencies
+
 ```bash
 npm install
 ```
 
-## 3. Connect your existing Supabase project
-- Open https://supabase.com/dashboard and select your existing `prince-jha-aiapget` project.
-- Open Project Settings / API (or the Connect dialog).
-- Copy the Project URL and the publishable key.
-- Copy `.env.example` to `.env.local` and fill in the two values:
+## 3. Connect Supabase
+
+In the new Supabase project:
+
+1. Open Project Settings → API Keys (or the project's Connect dialog).
+2. Copy the Project URL.
+3. Copy the **Publishable key** (it may begin with `sb_publishable_`). A legacy anon key is also supported.
+4. In the project root, create `.env.local` with:
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_YOUR_KEY
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
 ```
 
-Never put a `service_role` or secret key in a `NEXT_PUBLIC_` variable or in browser code. Never share it in chat.
+Do not put a secret key or service-role key in this file. Never commit `.env.local` to GitHub or share secret credentials in chat.
 
-## 4. Create the database tables and security rules
-- In Supabase Dashboard, open SQL Editor.
-- Create a new query.
-- Paste the complete contents of `supabase/schema.sql`.
-- Click Run and confirm it completes successfully.
+## 4. Create the database and access policies
 
-This creates `practitioner_profiles` and `patients` and enables row-level security. Patient rows are restricted to the authenticated practitioner who created them.
+1. In Supabase, open SQL Editor → New query.
+2. Open `supabase/schema.sql` in this repository.
+3. Copy the complete SQL into the query editor and run it.
+4. Confirm that the tables and policies are created without errors.
 
-## 5. Configure email authentication
-- In Supabase Dashboard, open Authentication > Providers > Email.
-- Keep Email enabled.
-- For quick development, you may disable email confirmation; for any real patient use, keep appropriate email verification enabled and configure SMTP/delivery settings.
-- Set the Site URL to your deployed app URL when deploying. For local development, add `http://localhost:3000` to allowed redirect URLs if needed.
+The Phase 1 schema creates practitioner profiles and patient records. Row-level security restricts each practitioner's patient records to that authenticated practitioner.
 
-## 6. Run locally
+## 5. Configure authentication
+
+In Supabase → Authentication → Providers, enable Email. Configure email confirmation and allowed redirect URLs for your development and deployed app. Do not use real patient information during initial testing.
+
+## 6. Run the app
+
 ```bash
 npm run dev
 ```
-Open http://localhost:3000. Create a practitioner account, sign in, and add a test patient using fictional data only.
 
-## 7. Production build check
-```bash
-npm run build
-```
+Open the forwarded port 3000 preview. Create a test practitioner account and use fictional test data only.
 
-## 8. Deploy the website
-Push the project to a private GitHub repository and import it into Vercel. Add the same two environment variables in Vercel Project Settings > Environment Variables, then deploy. Free plans have limits and are not a guarantee of free commercial-scale operation.
+## 7. Deployment
 
-## 9. Android
-This Phase 1 app is responsive and works in Android Chrome as a mobile website. Native APK packaging is a later step. For a native Android wrapper, install Capacitor and Android Studio on a computer:
-```bash
-npm install @capacitor/core @capacitor/cli @capacitor/android
-npx cap init "PRINCE JHA AI REPERTORY" "com.princejha.airepertory" --web-dir=out
-```
-A production Capacitor build needs a static export configuration and a build/export test; do not run the Capacitor commands until that configuration is added in the Android packaging phase. Android Studio is required to compile a signed APK.
+The repository can later be imported into Vercel. Add the two public Supabase environment variables in the hosting provider's environment settings. Free plans have limits and are not a guarantee of free commercial-scale operation.
 
-## Important
-This is a Phase 1 foundation, not a validated medical device or autonomous prescribing system. Do not enter real patient information until consent, privacy notices, security review, backups, data retention and applicable Indian legal requirements have been reviewed. AI-generated rubric suggestions and prescribing decisions must be checked by a qualified practitioner.
+## 8. Android
+
+The current app is a responsive mobile website. A native Android APK is a later packaging step and requires a separate Android build/signing workflow.
+
+## Roadmap
+
+- Phase 1: practitioner authentication and private patient records.
+- Phase 2: structured case-taking, symptom capture and follow-up data model.
+- Phase 3: verified repertory dataset and deterministic rubric/remedy calculation.
+- Phase 4: AI-assisted symptom extraction and rubric suggestions with source traceability.
+- Phase 5: Materia Medica comparison and PDF case/repertorisation reports.
+- Phase 6: security review, deployment and Android packaging.
+
+## Clinical safety and privacy
+
+This starter is not a validated medical device and does not provide autonomous diagnosis or prescribing. Repertory data must be public-domain or properly licensed and verified against the named edition. AI suggestions must be reviewed by a qualified practitioner. Before using real patient information, complete consent, privacy, security, backup, retention, deletion and applicable Indian legal reviews. Do not upload real patient data during development.
