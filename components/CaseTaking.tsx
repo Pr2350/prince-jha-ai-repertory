@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { ClipboardList, Save, CheckCircle2, Sparkles, Plus, Trash2 } from 'lucide-react';
+import RubricMapping from '@/components/RubricMapping';
 
 type Patient = { id: string; full_name: string; age: number | null; sex: string | null; created_at: string };
 type Category = 'Mental general' | 'Physical general' | 'Particular' | 'Modality' | 'Concomitant' | 'Other';
@@ -137,5 +138,6 @@ export default function CaseTaking({ patients, userId }: { patients: Patient[]; 
       {symptomsSaved && <p className="case-success"><CheckCircle2 size={16}/> Reviewed symptom entries are stored with this case.</p>}
       </>}
     </section>}
+    {savedCaseId && symptomsSaved && <RubricMapping caseId={savedCaseId}/>}
   </div>;
 }
