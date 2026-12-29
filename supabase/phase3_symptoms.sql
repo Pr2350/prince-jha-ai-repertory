@@ -20,7 +20,7 @@ drop policy if exists "Practitioners can insert own symptom entries" on public.s
 create policy "Practitioners can insert own symptom entries" on public.symptom_entries for insert to authenticated with check (
   auth.uid() = created_by and exists (
     select 1 from public.case_records c
-    where c.id = case_id and c.patient_id = patient_id and c.created_by = auth.uid()
+    where c.id = case_id and c.patient_id = symptom_entries.patient_id and c.created_by = auth.uid()
   )
 );
 drop policy if exists "Practitioners can update own symptom entries" on public.symptom_entries;
